@@ -360,12 +360,16 @@ async function handleAuth(){
  }
 }
 
+/* MOSTRAR LA APLICACIÓN */
 function showApp(){
  if(appIsVisible)return;
+
  appIsVisible = true;
  document.getElementById("authScreen").hidden = true;
  document.getElementById("appShell").hidden = false;
+
  initializeMIAL();
+ loadUserProfile();
 }
 
 function showLogin(){
@@ -374,8 +378,38 @@ function showLogin(){
  document.getElementById("authScreen").hidden = false;
 }
 
+/* CARGAR PERFIL DESDE SUPABASE */
+async function loadUserProfile(){
+ try{
+  const {data:{user},error:userError} =
+   await supabaseClient.auth.getUser();
+
+  if(userError) throw userError;
+  if(!user) return;
+
+  const {data:profile,error} = await supabaseClient
+   .from("perfiles")
+   .select("nombre, correo, avatar_url")
+   .eq("id",user.id)
+   .maybeSingle();
+
+  if(error) throw error;
+
+  if(profile && profile.nombre){
+   document.querySelector("#home .welcome h1").textContent =
+    "Hola, " + profile.nombre + " ✨";
+  }
+
+  console.log("MIAL: perfil cargado correctamente",profile);
+
+ }catch(error){
+  console.error("Error al cargar el perfil:",error);
+ }
+}
+
 async function logout(){
  if(!supabaseClient)return;
+
  const {error} = await supabaseClient.auth.signOut();
 
  if(error){
