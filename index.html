@@ -18,97 +18,63 @@
 --muted:#a99bb9;--line:#382a49;
 }
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--white);
-font-family:Arial,sans-serif;min-height:100vh;padding-bottom:90px}
-.auth-screen{min-height:100vh;display:flex;align-items:center;
-justify-content:center;padding:25px}
-.auth-card{width:100%;max-width:420px;background:var(--panel);
-border:1px solid var(--line);border-radius:22px;padding:25px}
-.auth-logo{text-align:center;font-size:34px;font-weight:800;
-letter-spacing:5px;margin-bottom:8px}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh;padding-bottom:90px}
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px}
+.auth-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px}
+.auth-logo{text-align:center;font-size:34px;font-weight:800;letter-spacing:5px;margin-bottom:8px}
 .auth-logo span{color:var(--purple)}
-.auth-subtitle{text-align:center;color:var(--muted);
-font-size:12px;margin-bottom:28px}
+.auth-subtitle{text-align:center;color:var(--muted);font-size:12px;margin-bottom:28px}
 .auth-card h2{font-size:22px;margin-bottom:8px}
 .auth-description{color:var(--muted);font-size:13px;line-height:1.5}
-.auth-card input{width:100%;background:#120d1e;
-border:1px solid var(--line);padding:14px;border-radius:10px;
-color:white;margin-top:13px;font-size:14px}
+.auth-card input{width:100%;background:#120d1e;border:1px solid var(--line);padding:14px;border-radius:10px;color:white;margin-top:13px;font-size:14px}
 .auth-card input:focus{outline:1px solid var(--purple)}
-.auth-button{width:100%;background:var(--purple);color:#170e25;
-border:0;padding:14px;border-radius:10px;font-weight:bold;
-margin-top:17px;cursor:pointer}
-.auth-switch{background:transparent;color:var(--pink);
-border:0;margin-top:18px;width:100%;cursor:pointer;font-size:13px}
-.auth-message{font-size:13px;line-height:1.5;margin-top:15px;
-color:var(--pink);overflow-wrap:anywhere}
-.auth-note{font-size:11px;color:var(--muted);
-line-height:1.5;margin-top:18px;text-align:center}
-header{padding:25px 20px 15px;display:flex;
-justify-content:space-between;align-items:center}
+.auth-button{width:100%;background:var(--purple);color:#170e25;border:0;padding:14px;border-radius:10px;font-weight:bold;margin-top:17px;cursor:pointer}
+.auth-button:disabled{opacity:.6;cursor:wait}
+.auth-switch{background:transparent;color:var(--pink);border:0;margin-top:18px;width:100%;cursor:pointer;font-size:13px}
+.auth-message{font-size:13px;line-height:1.5;margin-top:15px;color:var(--pink);overflow-wrap:anywhere}
+.auth-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px;text-align:center}
+header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:27px;font-weight:800;letter-spacing:4px}
 .logo span{color:var(--purple)}
 .small{font-size:11px;color:var(--muted);margin-top:5px}
 .header-actions{display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;
-background:linear-gradient(135deg,#a78bfa,#e4a5dc);
-display:grid;place-items:center;color:#170e25;font-weight:bold;
-overflow:hidden}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#e4a5dc);display:grid;place-items:center;color:#170e25;font-weight:bold;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.logout{background:var(--panel2);color:var(--pink);
-border:1px solid var(--line);padding:9px;border-radius:9px;
-font-size:11px;cursor:pointer}
+.logout{background:var(--panel2);color:var(--pink);border:1px solid var(--line);padding:9px;border-radius:9px;font-size:11px;cursor:pointer}
 main{padding:10px 18px;max-width:650px;margin:auto}
 .welcome{padding:20px 0}
 h1{font-size:26px;margin:8px 0}
 .subtitle{color:var(--muted);font-size:13px}
-.hero{background:linear-gradient(130deg,#35234f,#21152f);
-border:1px solid #59416e;border-radius:20px;padding:22px;
-margin:15px 0 25px}
+.hero{background:linear-gradient(130deg,#35234f,#21152f);border:1px solid #59416e;border-radius:20px;padding:22px;margin:15px 0 25px}
 .eyebrow{font-size:10px;letter-spacing:2px;color:var(--pink)}
 .hero h2{font-size:23px;margin:12px 0}
 .hero p{color:#d2c4df;font-size:13px;line-height:1.6}
-.section-title{display:flex;justify-content:space-between;
-align-items:center;margin:24px 0 14px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}
 .section-title h3{font-size:16px}
 .section-title span{font-size:11px;color:var(--purple)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);
-border-radius:16px;padding:16px;min-height:112px;
-cursor:pointer;transition:.2s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:112px;cursor:pointer;transition:.2s}
 .card:active{transform:scale(.97)}
 .card .emoji{font-size:23px}
 .card h4{font-size:14px;margin:12px 0 5px}
 .card p{font-size:11px;color:var(--muted);line-height:1.4}
 .wide{grid-column:1/-1}
-.progress{height:6px;background:#392c49;border-radius:9px;
-margin-top:14px;overflow:hidden}
+.progress{height:6px;background:#392c49;border-radius:9px;margin-top:14px;overflow:hidden}
 .progress div{height:100%;width:35%;background:var(--purple)}
 .page{display:none}
 .page.active{display:block}
-.back{background:var(--panel2);border:0;color:white;
-padding:10px 15px;border-radius:10px;margin-bottom:20px}
-.module{background:var(--panel);border:1px solid var(--line);
-padding:17px;border-radius:15px;margin:12px 0}
+.back{background:var(--panel2);border:0;color:white;padding:10px 15px;border-radius:10px;margin-bottom:20px}
+.module{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px;margin:12px 0}
 .module p{color:var(--muted);font-size:13px;margin-top:8px}
-.module input{width:100%;background:#120d1e;border:1px solid var(--line);
-padding:13px;border-radius:10px;color:white;margin-top:12px}
-.action{background:var(--purple);color:#170e25;border:0;
-padding:12px 17px;border-radius:10px;font-weight:bold;
-margin-top:12px;cursor:pointer}
-.delete{background:transparent;color:#e4a5dc;border:1px solid var(--line);
-padding:7px 10px;border-radius:8px;cursor:pointer}
-.entry{display:flex;justify-content:space-between;align-items:center;
-gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.module input{width:100%;background:#120d1e;border:1px solid var(--line);padding:13px;border-radius:10px;color:white;margin-top:12px}
+.action{background:var(--purple);color:#170e25;border:0;padding:12px 17px;border-radius:10px;font-weight:bold;margin-top:12px;cursor:pointer}
+.delete{background:transparent;color:#e4a5dc;border:1px solid var(--line);padding:7px 10px;border-radius:8px;cursor:pointer}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .entry:last-child{border-bottom:0}
 .entry-content{min-width:0;overflow-wrap:anywhere}
 .entry small{display:block;color:var(--muted);margin-top:4px}
-nav{position:fixed;bottom:0;left:0;right:0;
-background:#1b1427;border-top:1px solid var(--line);
-display:flex;justify-content:space-around;padding:13px 5px;
-z-index:5}
-nav button{background:none;border:0;color:var(--muted);
-font-size:10px;display:grid;gap:5px;justify-items:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1b1427;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:13px 5px;z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:5px;justify-items:center}
 nav button b{font-size:20px}
 nav button.selected{color:var(--purple)}
 footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
@@ -117,6 +83,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 
 <body>
 
+<!-- ACCESO Y REGISTRO -->
 <section id="authScreen" class="auth-screen">
  <div class="auth-card">
   <div class="auth-logo">MI<span>AL</span></div>
@@ -128,27 +95,22 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
     Ingresa a tu espacio personal y comienza a construir la vida que deseas.
    </p>
 
-   <input id="authEmail" type="email" placeholder="Correo electrónico"
-    autocomplete="email">
-   <input id="authPassword" type="password" placeholder="Contraseña"
-    autocomplete="current-password">
+   <input id="authEmail" type="email" placeholder="Correo electrónico" autocomplete="email">
+   <input id="authPassword" type="password" placeholder="Contraseña" autocomplete="current-password">
 
-   <button class="auth-button" id="authSubmit" onclick="handleAuth()">
-    Iniciar sesión
-   </button>
+   <button class="auth-button" id="authSubmit" onclick="handleAuth()">Iniciar sesión</button>
 
    <button class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">
     ¿No tienes cuenta? Regístrate
    </button>
 
    <div id="authMessage" class="auth-message" aria-live="polite"></div>
-   <p class="auth-note">
-    Tu espacio personal, tus decisiones y tus sueños. Todo comienza aquí.
-   </p>
+   <p class="auth-note">Tu espacio personal, tus decisiones y tus sueños. Todo comienza aquí.</p>
   </div>
  </div>
 </section>
 
+<!-- APLICACIÓN -->
 <div id="appShell" hidden>
 
 <header>
@@ -165,6 +127,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 </header>
 
 <main>
+
 <section id="home" class="page active">
  <div class="welcome">
   <div class="eyebrow">TU ESPACIO PERSONAL</div>
@@ -175,8 +138,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <div class="hero">
   <div class="eyebrow">UN NUEVO COMIENZO</div>
   <h2>Construye la vida que deseas.</h2>
-  <p>Organiza tus ideas, administra tu dinero,
-  cumple tus metas y descubre todo tu potencial.</p>
+  <p>Organiza tus ideas, administra tu dinero, cumple tus metas y descubre todo tu potencial.</p>
  </div>
 
  <div class="section-title">
@@ -186,32 +148,25 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 
  <div class="grid">
   <div class="card" onclick="openPage('finanzas')">
-   <div class="emoji">💰</div><h4>Finanzas</h4>
-   <p>Dinero, gastos y ahorros.</p>
+   <div class="emoji">💰</div><h4>Finanzas</h4><p>Dinero, gastos y ahorros.</p>
   </div>
   <div class="card" onclick="openPage('metas')">
-   <div class="emoji">🎯</div><h4>Metas</h4>
-   <p>Tus sueños y objetivos.</p>
+   <div class="emoji">🎯</div><h4>Metas</h4><p>Tus sueños y objetivos.</p>
   </div>
   <div class="card" onclick="openPage('vida')">
-   <div class="emoji">🪷</div><h4>My Life</h4>
-   <p>Tu vida bajo control.</p>
+   <div class="emoji">🪷</div><h4>My Life</h4><p>Tu vida bajo control.</p>
   </div>
   <div class="card" onclick="openPage('tests')">
-   <div class="emoji">🧠</div><h4>Know Yourself</h4>
-   <p>Conócete profundamente.</p>
+   <div class="emoji">🧠</div><h4>Know Yourself</h4><p>Conócete profundamente.</p>
   </div>
   <div class="card" onclick="openPage('plantillas')">
-   <div class="emoji">📚</div><h4>Templates</h4>
-   <p>Herramientas para organizarte.</p>
+   <div class="emoji">📚</div><h4>Templates</h4><p>Herramientas para organizarte.</p>
   </div>
   <div class="card" onclick="openPage('compartido')">
-   <div class="emoji">🤝</div><h4>Shared with me</h4>
-   <p>Espacios compartidos.</p>
+   <div class="emoji">🤝</div><h4>Shared with me</h4><p>Espacios compartidos.</p>
   </div>
   <div class="card wide" onclick="openPage('digital')">
-   <div class="emoji">🌙</div><h4>My digital world</h4>
-   <p>Tu espacio, tus proyectos y tus ideas.</p>
+   <div class="emoji">🌙</div><h4>My digital world</h4><p>Tu espacio, tus proyectos y tus ideas.</p>
   </div>
  </div>
 
@@ -253,8 +208,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <h1>🪷 My Life</h1>
  <div class="module">
   <h3>Organiza tu existencia</h3>
-  <p>Hábitos, rutinas, autocuidado, hogar, estudios,
-  trabajo, relaciones y bienestar.</p>
+  <p>Hábitos, rutinas, autocuidado, hogar, estudios, trabajo, relaciones y bienestar.</p>
  </div>
  <div class="module">
   <h3>Mi día</h3>
@@ -269,8 +223,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <h1>🧠 Know Yourself</h1>
  <div class="module">
   <h3>Descubre quién eres</h3>
-  <p>Evaluaciones de personalidad, valores, fortalezas,
-  emociones, intereses y visión de futuro.</p>
+  <p>Evaluaciones de personalidad, valores, fortalezas, emociones, intereses y visión de futuro.</p>
   <p>Un espacio para conocerte, reflexionar y crecer.</p>
  </div>
 </section>
@@ -280,8 +233,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <h1>📚 Templates</h1>
  <div class="module">
   <h3>Tu biblioteca de herramientas</h3>
-  <p>Planificadores, presupuestos, calendarios,
-  listas y organizadores.</p>
+  <p>Planificadores, presupuestos, calendarios, listas y organizadores.</p>
  </div>
 </section>
 
@@ -315,19 +267,17 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 </nav>
 </div>
 
+<!-- BIBLIOTECA SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* CONEXIÓN DE MIAL CON SUPABASE */
+/* CONEXIÓN SUPABASE */
 const SUPABASE_URL = "https://druznmwztssdnjklslde.supabase.co";
 const SUPABASE_KEY = "sb_publishable_L0Bx-nKZMJEC6pQnrUVM6A_Ill2yJKb";
 
-const supabaseClient = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
+let supabaseClient = null;
 let authMode = "login";
+let appIsVisible = false;
 
 function showMessage(message){
  document.getElementById("authMessage").textContent = message;
@@ -357,6 +307,11 @@ function toggleAuthMode(){
 }
 
 async function handleAuth(){
+ if(!supabaseClient){
+  showMessage("No se pudo cargar el servicio de acceso. Recarga la página e inténtalo nuevamente.");
+  return;
+ }
+
  const email = document.getElementById("authEmail").value.trim();
  const password = document.getElementById("authPassword").value;
  const button = document.getElementById("authSubmit");
@@ -373,25 +328,26 @@ async function handleAuth(){
 
  button.disabled = true;
  button.textContent = "Un momento...";
+ showMessage("");
 
  try{
   if(authMode === "register"){
    const {data,error} = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
+    email:email,
+    password:password
    });
 
    if(error) throw error;
 
    if(data.session){
-    showApp();
+    showMessage("¡Cuenta creada correctamente!");
    }else{
-    showMessage("¡Cuenta creada! Revisa tu correo y confirma tu dirección antes de iniciar sesión.");
+    showMessage("¡Registro realizado! Revisa tu correo y confirma tu dirección antes de iniciar sesión.");
    }
   }else{
    const {error} = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
+    email:email,
+    password:password
    });
 
    if(error) throw error;
@@ -400,121 +356,127 @@ async function handleAuth(){
   showMessage("No se pudo completar la operación: " + error.message);
  }finally{
   button.disabled = false;
-  button.textContent = authMode === "login"
-   ? "Iniciar sesión" : "Crear mi cuenta";
+  button.textContent = authMode === "login" ? "Iniciar sesión" : "Crear mi cuenta";
  }
 }
 
 function showApp(){
+ if(appIsVisible)return;
+ appIsVisible = true;
  document.getElementById("authScreen").hidden = true;
  document.getElementById("appShell").hidden = false;
  initializeMIAL();
 }
 
 function showLogin(){
+ appIsVisible = false;
  document.getElementById("appShell").hidden = true;
  document.getElementById("authScreen").hidden = false;
 }
 
 async function logout(){
+ if(!supabaseClient)return;
  const {error} = await supabaseClient.auth.signOut();
+
  if(error){
   alert("No se pudo cerrar la sesión: " + error.message);
-  return;
- }
- showLogin();
-}
-
-supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(session){
-  showApp();
- }else{
-  showLogin();
- }
-});
-
-async function checkSession(){
- const {data,error} = await supabaseClient.auth.getSession();
-
- if(error){
-  showMessage("No se pudo comprobar tu sesión. Recarga la página.");
-  return;
- }
-
- if(data.session){
-  showApp();
- }else{
-  showLogin();
  }
 }
 
-/* DATOS LOCALES DE MIAL */
+function initializeAuth(){
+ if(!window.supabase || !window.supabase.createClient){
+  showMessage("No se pudo cargar Supabase. Comprueba tu conexión a internet y recarga MIAL.");
+  return;
+ }
+
+ supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+ );
+
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session){
+   showApp();
+  }else{
+   showLogin();
+  }
+ });
+}
+
+/* DATOS LOCALES */
 const STORAGE = {
- goals: "mial_goals_v1",
- money: "mial_money_v1",
- activities: "mial_activities_v1"
+ goals:"mial_goals_v1",
+ money:"mial_money_v1",
+ activities:"mial_activities_v1"
 };
 
-function loadData(key) {
- try {
+function loadData(key){
+ try{
   const data = JSON.parse(localStorage.getItem(key) || "[]");
   return Array.isArray(data) ? data : [];
- } catch {
+ }catch{
   return [];
  }
 }
 
-function saveData(key, data) {
- try {
-  localStorage.setItem(key, JSON.stringify(data));
+function saveData(key,data){
+ try{
+  localStorage.setItem(key,JSON.stringify(data));
   return true;
- } catch (error) {
+ }catch(error){
   alert("No se pudieron guardar los datos en este dispositivo.");
   return false;
  }
 }
 
 function openPage(id,btn){
- const page=document.getElementById(id);
+ const page = document.getElementById(id);
  if(!page)return;
+
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  page.classList.add("active");
+
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
- if(btn)btn.classList.add("selected");
- else {
-  const navButton=document.querySelector('nav button[onclick*="' + id + '"]');
+
+ if(btn){
+  btn.classList.add("selected");
+ }else{
+  const navButton = document.querySelector('nav button[onclick*="' + id + '"]');
   if(navButton)navButton.classList.add("selected");
  }
+
  window.scrollTo(0,0);
 }
 
 function createEntry(container,text,detail,onDelete){
- const item=document.createElement("div");
- item.className="entry";
+ const item = document.createElement("div");
+ item.className = "entry";
 
- const content=document.createElement("div");
- content.className="entry-content";
- content.textContent=text;
+ const content = document.createElement("div");
+ content.className = "entry-content";
+ content.textContent = text;
 
  if(detail){
-  const small=document.createElement("small");
-  small.textContent=detail;
+  const small = document.createElement("small");
+  small.textContent = detail;
   content.appendChild(small);
  }
 
- const button=document.createElement("button");
- button.className="delete";
- button.textContent="Eliminar";
- button.type="button";
+ const button = document.createElement("button");
+ button.className = "delete";
+ button.textContent = "Eliminar";
+ button.type = "button";
  button.addEventListener("click",onDelete);
 
  item.append(content,button);
  container.appendChild(item);
 }
 
+/* METAS */
 function renderGoals(){
- const container=document.getElementById("listaMetas");
+ const container = document.getElementById("listaMetas");
  container.replaceChildren();
+
  loadData(STORAGE.goals).forEach(goal=>{
   createEntry(container,"☆ "+goal.text,"",()=>{
    saveData(STORAGE.goals,loadData(STORAGE.goals).filter(g=>g.id!==goal.id));
@@ -524,20 +486,24 @@ function renderGoals(){
 }
 
 function addGoal(){
- const input=document.getElementById("nuevaMeta");
- const value=input.value.trim();
+ const input = document.getElementById("nuevaMeta");
+ const value = input.value.trim();
  if(!value)return;
- const goals=loadData(STORAGE.goals);
+
+ const goals = loadData(STORAGE.goals);
  goals.push({id:Date.now(),text:value});
+
  if(saveData(STORAGE.goals,goals)){
-  input.value="";
+  input.value = "";
   renderGoals();
  }
 }
 
+/* FINANZAS */
 function renderMoney(){
- const container=document.getElementById("movimientos");
+ const container = document.getElementById("movimientos");
  container.replaceChildren();
+
  loadData(STORAGE.money).forEach(movement=>{
   createEntry(container,movement.concept,"$"+Number(movement.amount).toFixed(2),()=>{
    saveData(STORAGE.money,loadData(STORAGE.money).filter(m=>m.id!==movement.id));
@@ -547,29 +513,34 @@ function renderMoney(){
 }
 
 function addMoney(){
- const concept=document.getElementById("concepto");
- const amount=document.getElementById("cantidad");
- const value=Number(amount.value);
- if(!concept.value.trim()||!amount.value||!Number.isFinite(value)||value<=0){
+ const concept = document.getElementById("concepto");
+ const amount = document.getElementById("cantidad");
+ const value = Number(amount.value);
+
+ if(!concept.value.trim() || !amount.value || !Number.isFinite(value) || value<=0){
   alert("Escribe un concepto y una cantidad válida.");
   return;
  }
- const movements=loadData(STORAGE.money);
+
+ const movements = loadData(STORAGE.money);
  movements.push({
   id:Date.now(),
   concept:concept.value.trim(),
   amount:value
  });
+
  if(saveData(STORAGE.money,movements)){
-  concept.value="";
-  amount.value="";
+  concept.value = "";
+  amount.value = "";
   renderMoney();
  }
 }
 
+/* ACTIVIDADES */
 function renderActivities(){
- const container=document.getElementById("listaActividades");
+ const container = document.getElementById("listaActividades");
  container.replaceChildren();
+
  loadData(STORAGE.activities).forEach(activity=>{
   createEntry(container,"✧ "+activity.text,"",()=>{
    saveData(STORAGE.activities,loadData(STORAGE.activities).filter(a=>a.id!==activity.id));
@@ -579,13 +550,15 @@ function renderActivities(){
 }
 
 function addActivity(){
- const input=document.getElementById("actividad");
- const value=input.value.trim();
+ const input = document.getElementById("actividad");
+ const value = input.value.trim();
  if(!value)return;
- const activities=loadData(STORAGE.activities);
+
+ const activities = loadData(STORAGE.activities);
  activities.push({id:Date.now(),text:value});
+
  if(saveData(STORAGE.activities,activities)){
-  input.value="";
+  input.value = "";
   renderActivities();
  }
 }
@@ -596,7 +569,8 @@ function initializeMIAL(){
  renderActivities();
 }
 
-checkSession();
+/* INICIO */
+initializeAuth();
 
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
