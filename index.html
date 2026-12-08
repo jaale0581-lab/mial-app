@@ -17,18 +17,47 @@
 --purple:#a78bfa;--pink:#e4a5dc;--white:#f8f4ff;
 --muted:#a99bb9;--line:#382a49;
 }
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--white);
 font-family:Arial,sans-serif;min-height:100vh;padding-bottom:90px}
+.auth-screen{min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:25px}
+.auth-card{width:100%;max-width:420px;background:var(--panel);
+border:1px solid var(--line);border-radius:22px;padding:25px}
+.auth-logo{text-align:center;font-size:34px;font-weight:800;
+letter-spacing:5px;margin-bottom:8px}
+.auth-logo span{color:var(--purple)}
+.auth-subtitle{text-align:center;color:var(--muted);
+font-size:12px;margin-bottom:28px}
+.auth-card h2{font-size:22px;margin-bottom:8px}
+.auth-description{color:var(--muted);font-size:13px;line-height:1.5}
+.auth-card input{width:100%;background:#120d1e;
+border:1px solid var(--line);padding:14px;border-radius:10px;
+color:white;margin-top:13px;font-size:14px}
+.auth-card input:focus{outline:1px solid var(--purple)}
+.auth-button{width:100%;background:var(--purple);color:#170e25;
+border:0;padding:14px;border-radius:10px;font-weight:bold;
+margin-top:17px;cursor:pointer}
+.auth-switch{background:transparent;color:var(--pink);
+border:0;margin-top:18px;width:100%;cursor:pointer;font-size:13px}
+.auth-message{font-size:13px;line-height:1.5;margin-top:15px;
+color:var(--pink);overflow-wrap:anywhere}
+.auth-note{font-size:11px;color:var(--muted);
+line-height:1.5;margin-top:18px;text-align:center}
 header{padding:25px 20px 15px;display:flex;
 justify-content:space-between;align-items:center}
 .logo{font-size:27px;font-weight:800;letter-spacing:4px}
 .logo span{color:var(--purple)}
 .small{font-size:11px;color:var(--muted);margin-top:5px}
+.header-actions{display:flex;align-items:center;gap:10px}
 .avatar{width:42px;height:42px;border-radius:50%;
 background:linear-gradient(135deg,#a78bfa,#e4a5dc);
 display:grid;place-items:center;color:#170e25;font-weight:bold;
 overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.logout{background:var(--panel2);color:var(--pink);
+border:1px solid var(--line);padding:9px;border-radius:9px;
+font-size:11px;cursor:pointer}
 main{padding:10px 18px;max-width:650px;margin:auto}
 .welcome{padding:20px 0}
 h1{font-size:26px;margin:8px 0}
@@ -62,7 +91,7 @@ padding:10px 15px;border-radius:10px;margin-bottom:20px}
 .module{background:var(--panel);border:1px solid var(--line);
 padding:17px;border-radius:15px;margin:12px 0}
 .module p{color:var(--muted);font-size:13px;margin-top:8px}
-input,textarea{width:100%;background:#120d1e;border:1px solid var(--line);
+.module input{width:100%;background:#120d1e;border:1px solid var(--line);
 padding:13px;border-radius:10px;color:white;margin-top:12px}
 .action{background:var(--purple);color:#170e25;border:0;
 padding:12px 17px;border-radius:10px;font-weight:bold;
@@ -87,13 +116,51 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 </head>
 
 <body>
+
+<section id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <div class="auth-logo">MI<span>AL</span></div>
+  <div class="auth-subtitle">YOUR LIFE, YOUR WAY</div>
+
+  <div id="loginForm">
+   <h2 id="authTitle">Bienvenida a MIAL ✨</h2>
+   <p class="auth-description" id="authDescription">
+    Ingresa a tu espacio personal y comienza a construir la vida que deseas.
+   </p>
+
+   <input id="authEmail" type="email" placeholder="Correo electrónico"
+    autocomplete="email">
+   <input id="authPassword" type="password" placeholder="Contraseña"
+    autocomplete="current-password">
+
+   <button class="auth-button" id="authSubmit" onclick="handleAuth()">
+    Iniciar sesión
+   </button>
+
+   <button class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">
+    ¿No tienes cuenta? Regístrate
+   </button>
+
+   <div id="authMessage" class="auth-message" aria-live="polite"></div>
+   <p class="auth-note">
+    Tu espacio personal, tus decisiones y tus sueños. Todo comienza aquí.
+   </p>
+  </div>
+ </div>
+</section>
+
+<div id="appShell" hidden>
+
 <header>
  <div>
   <div class="logo">MI<span>AL</span></div>
   <div class="small">YOUR LIFE, YOUR WAY</div>
  </div>
- <div class="avatar">
-  <img src="./icon-192.png" alt="Mili, mascota de MIAL">
+ <div class="header-actions">
+  <button class="logout" onclick="logout()">Salir</button>
+  <div class="avatar">
+   <img src="./icon-192.png" alt="Mili, mascota de MIAL">
+  </div>
  </div>
 </header>
 
@@ -246,8 +313,142 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <button onclick="openPage('finanzas',this)"><b>▤</b>Finanzas</button>
  <button onclick="openPage('tests',this)"><b>◉</b>Perfil</button>
 </nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+/* CONEXIÓN DE MIAL CON SUPABASE */
+const SUPABASE_URL = "https://druznmwztssdnjklslde.supabase.co";
+const SUPABASE_KEY = "sb_publishable_L0Bx-nKZMJEC6pQnrUVM6A_Ill2yJKb";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let authMode = "login";
+
+function showMessage(message){
+ document.getElementById("authMessage").textContent = message;
+}
+
+function toggleAuthMode(){
+ authMode = authMode === "login" ? "register" : "login";
+
+ document.getElementById("authTitle").textContent =
+  authMode === "login" ? "Bienvenida a MIAL ✨" : "Crea tu cuenta 💜";
+
+ document.getElementById("authDescription").textContent =
+  authMode === "login"
+  ? "Ingresa a tu espacio personal y comienza a construir la vida que deseas."
+  : "Regístrate para comenzar a organizar tu vida en MIAL.";
+
+ document.getElementById("authSubmit").textContent =
+  authMode === "login" ? "Iniciar sesión" : "Crear mi cuenta";
+
+ document.getElementById("authSwitch").textContent =
+  authMode === "login"
+  ? "¿No tienes cuenta? Regístrate"
+  : "¿Ya tienes cuenta? Inicia sesión";
+
+ document.getElementById("authPassword").value = "";
+ showMessage("");
+}
+
+async function handleAuth(){
+ const email = document.getElementById("authEmail").value.trim();
+ const password = document.getElementById("authPassword").value;
+ const button = document.getElementById("authSubmit");
+
+ if(!email || !password){
+  showMessage("Escribe tu correo y tu contraseña.");
+  return;
+ }
+
+ if(password.length < 6){
+  showMessage("La contraseña debe tener al menos 6 caracteres.");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Un momento...";
+
+ try{
+  if(authMode === "register"){
+   const {data,error} = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+   });
+
+   if(error) throw error;
+
+   if(data.session){
+    showApp();
+   }else{
+    showMessage("¡Cuenta creada! Revisa tu correo y confirma tu dirección antes de iniciar sesión.");
+   }
+  }else{
+   const {error} = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+   });
+
+   if(error) throw error;
+  }
+ }catch(error){
+  showMessage("No se pudo completar la operación: " + error.message);
+ }finally{
+  button.disabled = false;
+  button.textContent = authMode === "login"
+   ? "Iniciar sesión" : "Crear mi cuenta";
+ }
+}
+
+function showApp(){
+ document.getElementById("authScreen").hidden = true;
+ document.getElementById("appShell").hidden = false;
+ initializeMIAL();
+}
+
+function showLogin(){
+ document.getElementById("appShell").hidden = true;
+ document.getElementById("authScreen").hidden = false;
+}
+
+async function logout(){
+ const {error} = await supabaseClient.auth.signOut();
+ if(error){
+  alert("No se pudo cerrar la sesión: " + error.message);
+  return;
+ }
+ showLogin();
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(session){
+  showApp();
+ }else{
+  showLogin();
+ }
+});
+
+async function checkSession(){
+ const {data,error} = await supabaseClient.auth.getSession();
+
+ if(error){
+  showMessage("No se pudo comprobar tu sesión. Recarga la página.");
+  return;
+ }
+
+ if(data.session){
+  showApp();
+ }else{
+  showLogin();
+ }
+}
+
+/* DATOS LOCALES DE MIAL */
 const STORAGE = {
  goals: "mial_goals_v1",
  money: "mial_money_v1",
@@ -395,7 +596,7 @@ function initializeMIAL(){
  renderActivities();
 }
 
-initializeMIAL();
+checkSession();
 
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
