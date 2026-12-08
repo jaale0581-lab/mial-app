@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b1c">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
 <title>MIAL | Your Life, Your Way</title>
 
@@ -66,6 +67,13 @@ padding:13px;border-radius:10px;color:white;margin-top:12px}
 .action{background:var(--purple);color:#170e25;border:0;
 padding:12px 17px;border-radius:10px;font-weight:bold;
 margin-top:12px;cursor:pointer}
+.delete{background:transparent;color:#e4a5dc;border:1px solid var(--line);
+padding:7px 10px;border-radius:8px;cursor:pointer}
+.entry{display:flex;justify-content:space-between;align-items:center;
+gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.entry-content{min-width:0;overflow-wrap:anywhere}
+.entry small{display:block;color:var(--muted);margin-top:4px}
 nav{position:fixed;bottom:0;left:0;right:0;
 background:#1b1427;border-top:1px solid var(--line);
 display:flex;justify-content:space-around;padding:13px 5px;
@@ -84,7 +92,6 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
   <div class="logo">MI<span>AL</span></div>
   <div class="small">YOUR LIFE, YOUR WAY</div>
  </div>
-
  <div class="avatar">
   <img src="./icon-192.png" alt="Mili, mascota de MIAL">
  </div>
@@ -112,44 +119,31 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 
  <div class="grid">
   <div class="card" onclick="openPage('finanzas')">
-   <div class="emoji">💰</div>
-   <h4>Finanzas</h4>
+   <div class="emoji">💰</div><h4>Finanzas</h4>
    <p>Dinero, gastos y ahorros.</p>
   </div>
-
   <div class="card" onclick="openPage('metas')">
-   <div class="emoji">🎯</div>
-   <h4>Metas</h4>
+   <div class="emoji">🎯</div><h4>Metas</h4>
    <p>Tus sueños y objetivos.</p>
   </div>
-
   <div class="card" onclick="openPage('vida')">
-   <div class="emoji">🪷</div>
-   <h4>My Life</h4>
+   <div class="emoji">🪷</div><h4>My Life</h4>
    <p>Tu vida bajo control.</p>
   </div>
-
   <div class="card" onclick="openPage('tests')">
-   <div class="emoji">🧠</div>
-   <h4>Know Yourself</h4>
+   <div class="emoji">🧠</div><h4>Know Yourself</h4>
    <p>Conócete profundamente.</p>
   </div>
-
   <div class="card" onclick="openPage('plantillas')">
-   <div class="emoji">📚</div>
-   <h4>Templates</h4>
+   <div class="emoji">📚</div><h4>Templates</h4>
    <p>Herramientas para organizarte.</p>
   </div>
-
   <div class="card" onclick="openPage('compartido')">
-   <div class="emoji">🤝</div>
-   <h4>Shared with me</h4>
+   <div class="emoji">🤝</div><h4>Shared with me</h4>
    <p>Espacios compartidos.</p>
   </div>
-
   <div class="card wide" onclick="openPage('digital')">
-   <div class="emoji">🌙</div>
-   <h4>My digital world</h4>
+   <div class="emoji">🌙</div><h4>My digital world</h4>
    <p>Tu espacio, tus proyectos y tus ideas.</p>
   </div>
  </div>
@@ -165,12 +159,11 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <button class="back" onclick="openPage('home')">← Volver</button>
  <div class="eyebrow">TU TRANQUILIDAD ECONÓMICA</div>
  <h1>💰 Finanzas</h1>
-
  <div class="module">
   <h3>Mi registro financiero</h3>
   <p>Registra tus ingresos y gastos.</p>
   <input id="concepto" placeholder="Concepto">
-  <input id="cantidad" type="number" placeholder="Cantidad ($)">
+  <input id="cantidad" type="number" min="0.01" step="0.01" placeholder="Cantidad ($)">
   <button class="action" onclick="addMoney()">Guardar movimiento</button>
   <h3 style="margin-top:20px">Movimientos</h3>
   <div id="movimientos"></div>
@@ -183,7 +176,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <div class="module">
   <p>Escribe aquello que quieres conseguir.</p>
   <input id="nuevaMeta" placeholder="Mi próxima meta...">
-  <button class="action" onclick="addItem('nuevaMeta','listaMetas')">Agregar meta</button>
+  <button class="action" onclick="addGoal()">Agregar meta</button>
   <div id="listaMetas"></div>
  </div>
 </section>
@@ -198,8 +191,9 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  </div>
  <div class="module">
   <h3>Mi día</h3>
-  <input placeholder="¿Qué quiero hacer hoy?">
-  <p>Pronto podrás gestionar tus rutinas y actividades.</p>
+  <input id="actividad" placeholder="¿Qué quiero hacer hoy?">
+  <button class="action" onclick="addActivity()">Agregar actividad</button>
+  <div id="listaActividades"></div>
  </div>
 </section>
 
@@ -246,53 +240,170 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 </main>
 
 <nav>
- <button class="selected" onclick="openPage('home',this)">
-  <b>⌂</b>Inicio
- </button>
- <button onclick="openPage('vida',this)">
-  <b>✧</b>Mi vida
- </button>
- <button onclick="openPage('metas',this)">
-  <b>◎</b>Metas
- </button>
- <button onclick="openPage('finanzas',this)">
-  <b>▤</b>Finanzas
- </button>
- <button onclick="openPage('tests',this)">
-  <b>◉</b>Perfil
- </button>
+ <button class="selected" onclick="openPage('home',this)"><b>⌂</b>Inicio</button>
+ <button onclick="openPage('vida',this)"><b>✧</b>Mi vida</button>
+ <button onclick="openPage('metas',this)"><b>◎</b>Metas</button>
+ <button onclick="openPage('finanzas',this)"><b>▤</b>Finanzas</button>
+ <button onclick="openPage('tests',this)"><b>◉</b>Perfil</button>
 </nav>
 
 <script>
+const STORAGE = {
+ goals: "mial_goals_v1",
+ money: "mial_money_v1",
+ activities: "mial_activities_v1"
+};
+
+function loadData(key) {
+ try {
+  const data = JSON.parse(localStorage.getItem(key) || "[]");
+  return Array.isArray(data) ? data : [];
+ } catch {
+  return [];
+ }
+}
+
+function saveData(key, data) {
+ try {
+  localStorage.setItem(key, JSON.stringify(data));
+  return true;
+ } catch (error) {
+  alert("No se pudieron guardar los datos en este dispositivo.");
+  return false;
+ }
+}
+
 function openPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
- if(btn)btn.classList.add('selected');
+ const page=document.getElementById(id);
+ if(!page)return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
+ if(btn)btn.classList.add("selected");
+ else {
+  const navButton=document.querySelector('nav button[onclick*="' + id + '"]');
+  if(navButton)navButton.classList.add("selected");
+ }
  window.scrollTo(0,0);
 }
 
-function addItem(inputId,listId){
- const input=document.getElementById(inputId);
- if(!input.value.trim())return;
- const item=document.createElement('div');
- item.className='module';
- item.textContent='☆ '+input.value;
- document.getElementById(listId).appendChild(item);
- input.value='';
+function createEntry(container,text,detail,onDelete){
+ const item=document.createElement("div");
+ item.className="entry";
+
+ const content=document.createElement("div");
+ content.className="entry-content";
+ content.textContent=text;
+
+ if(detail){
+  const small=document.createElement("small");
+  small.textContent=detail;
+  content.appendChild(small);
+ }
+
+ const button=document.createElement("button");
+ button.className="delete";
+ button.textContent="Eliminar";
+ button.type="button";
+ button.addEventListener("click",onDelete);
+
+ item.append(content,button);
+ container.appendChild(item);
+}
+
+function renderGoals(){
+ const container=document.getElementById("listaMetas");
+ container.replaceChildren();
+ loadData(STORAGE.goals).forEach(goal=>{
+  createEntry(container,"☆ "+goal.text,"",()=>{
+   saveData(STORAGE.goals,loadData(STORAGE.goals).filter(g=>g.id!==goal.id));
+   renderGoals();
+  });
+ });
+}
+
+function addGoal(){
+ const input=document.getElementById("nuevaMeta");
+ const value=input.value.trim();
+ if(!value)return;
+ const goals=loadData(STORAGE.goals);
+ goals.push({id:Date.now(),text:value});
+ if(saveData(STORAGE.goals,goals)){
+  input.value="";
+  renderGoals();
+ }
+}
+
+function renderMoney(){
+ const container=document.getElementById("movimientos");
+ container.replaceChildren();
+ loadData(STORAGE.money).forEach(movement=>{
+  createEntry(container,movement.concept,"$"+Number(movement.amount).toFixed(2),()=>{
+   saveData(STORAGE.money,loadData(STORAGE.money).filter(m=>m.id!==movement.id));
+   renderMoney();
+  });
+ });
 }
 
 function addMoney(){
- const concept=document.getElementById('concepto');
- const amount=document.getElementById('cantidad');
- if(!concept.value.trim()||!amount.value||Number(amount.value)<=0)return;
- const item=document.createElement('p');
- item.textContent=concept.value+' — $'+Number(amount.value).toFixed(2);
- document.getElementById('movimientos').appendChild(item);
- concept.value='';
- amount.value='';
+ const concept=document.getElementById("concepto");
+ const amount=document.getElementById("cantidad");
+ const value=Number(amount.value);
+ if(!concept.value.trim()||!amount.value||!Number.isFinite(value)||value<=0){
+  alert("Escribe un concepto y una cantidad válida.");
+  return;
+ }
+ const movements=loadData(STORAGE.money);
+ movements.push({
+  id:Date.now(),
+  concept:concept.value.trim(),
+  amount:value
+ });
+ if(saveData(STORAGE.money,movements)){
+  concept.value="";
+  amount.value="";
+  renderMoney();
+ }
+}
+
+function renderActivities(){
+ const container=document.getElementById("listaActividades");
+ container.replaceChildren();
+ loadData(STORAGE.activities).forEach(activity=>{
+  createEntry(container,"✧ "+activity.text,"",()=>{
+   saveData(STORAGE.activities,loadData(STORAGE.activities).filter(a=>a.id!==activity.id));
+   renderActivities();
+  });
+ });
+}
+
+function addActivity(){
+ const input=document.getElementById("actividad");
+ const value=input.value.trim();
+ if(!value)return;
+ const activities=loadData(STORAGE.activities);
+ activities.push({id:Date.now(),text:value});
+ if(saveData(STORAGE.activities,activities)){
+  input.value="";
+  renderActivities();
+ }
+}
+
+function initializeMIAL(){
+ renderGoals();
+ renderMoney();
+ renderActivities();
+}
+
+initializeMIAL();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .then(()=>console.log("MIAL: Service Worker activo"))
+   .catch(error=>console.error("Error al activar MIAL:",error));
+ });
 }
 </script>
 </body>
-  </html>
-   
+</html>
