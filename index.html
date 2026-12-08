@@ -33,6 +33,7 @@ body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-he
 .auth-switch{background:transparent;color:var(--pink);border:0;margin-top:18px;width:100%;cursor:pointer;font-size:13px}
 .auth-message{font-size:13px;line-height:1.5;margin-top:15px;color:var(--pink);overflow-wrap:anywhere}
 .auth-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px;text-align:center}
+.field-label{display:block;color:var(--muted);font-size:12px;margin-top:14px}
 header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:27px;font-weight:800;letter-spacing:4px}
 .logo span{color:var(--purple)}
@@ -65,9 +66,10 @@ h1{font-size:26px;margin:8px 0}
 .page.active{display:block}
 .back{background:var(--panel2);border:0;color:white;padding:10px 15px;border-radius:10px;margin-bottom:20px}
 .module{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px;margin:12px 0}
-.module p{color:var(--muted);font-size:13px;margin-top:8px}
+.module p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
 .module input{width:100%;background:#120d1e;border:1px solid var(--line);padding:13px;border-radius:10px;color:white;margin-top:12px}
 .action{background:var(--purple);color:#170e25;border:0;padding:12px 17px;border-radius:10px;font-weight:bold;margin-top:12px;cursor:pointer}
+.action:disabled{opacity:.6;cursor:wait}
 .delete{background:transparent;color:#e4a5dc;border:1px solid var(--line);padding:7px 10px;border-radius:8px;cursor:pointer}
 .entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .entry:last-child{border-bottom:0}
@@ -94,6 +96,14 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
    <p class="auth-description" id="authDescription">
     Ingresa a tu espacio personal y comienza a construir la vida que deseas.
    </p>
+
+   <div id="registrationFields" hidden>
+    <label class="field-label" for="authName">Nombre completo *</label>
+    <input id="authName" type="text" placeholder="Tu nombre y apellido" autocomplete="name">
+
+    <label class="field-label" for="authNickname">Apodo o nombre preferido (opcional)</label>
+    <input id="authNickname" type="text" placeholder="¿Cómo quieres que te llamemos?" autocomplete="nickname">
+   </div>
 
    <input id="authEmail" type="email" placeholder="Correo electrónico" autocomplete="email">
    <input id="authPassword" type="password" placeholder="Contraseña" autocomplete="current-password">
@@ -131,7 +141,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 <section id="home" class="page active">
  <div class="welcome">
   <div class="eyebrow">TU ESPACIO PERSONAL</div>
-  <h1>Hola, bienvenida ✨</h1>
+  <h1 id="welcomeName">Hola, bienvenida ✨</h1>
   <p class="subtitle">Tu vida. Tus decisiones. Tu mejor versión.</p>
  </div>
 
@@ -221,6 +231,21 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 <section id="tests" class="page">
  <button class="back" onclick="openPage('home')">← Volver</button>
  <h1>🧠 Know Yourself</h1>
+
+ <div class="module">
+  <h3>Mi perfil personal 💜</h3>
+  <p>Tu nombre y la forma en que MIAL se dirige a ti.</p>
+
+  <label class="field-label" for="profileName">Nombre completo</label>
+  <input id="profileName" type="text" placeholder="Tu nombre completo">
+
+  <label class="field-label" for="profileNickname">Apodo o nombre preferido</label>
+  <input id="profileNickname" type="text" placeholder="Tu apodo (opcional)">
+
+  <button class="action" id="saveProfileButton" onclick="saveProfile()">Guardar cambios</button>
+  <p id="profileMessage" aria-live="polite"></p>
+ </div>
+
  <div class="module">
   <h3>Descubre quién eres</h3>
   <p>Evaluaciones de personalidad, valores, fortalezas, emociones, intereses y visión de futuro.</p>
@@ -267,11 +292,10 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 </nav>
 </div>
 
-<!-- BIBLIOTECA SUPABASE -->
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* CONEXIÓN SUPABASE */
 const SUPABASE_URL = "https://druznmwztssdnjklslde.supabase.co";
 const SUPABASE_KEY = "sb_publishable_L0Bx-nKZMJEC6pQnrUVM6A_Ill2yJKb";
 
@@ -286,21 +310,25 @@ function showMessage(message){
 function toggleAuthMode(){
  authMode = authMode === "login" ? "register" : "login";
 
+ const isRegister = authMode === "register";
+
+ document.getElementById("registrationFields").hidden = !isRegister;
+
  document.getElementById("authTitle").textContent =
-  authMode === "login" ? "Bienvenida a MIAL ✨" : "Crea tu cuenta 💜";
+  isRegister ? "Crea tu cuenta 💜" : "Bienvenida a MIAL ✨";
 
  document.getElementById("authDescription").textContent =
-  authMode === "login"
-  ? "Ingresa a tu espacio personal y comienza a construir la vida que deseas."
-  : "Regístrate para comenzar a organizar tu vida en MIAL.";
+  isRegister
+  ? "Cuéntanos cómo te llamas para personalizar tu experiencia."
+  : "Ingresa a tu espacio personal y comienza a construir la vida que deseas.";
 
  document.getElementById("authSubmit").textContent =
-  authMode === "login" ? "Iniciar sesión" : "Crear mi cuenta";
+  isRegister ? "Crear mi cuenta" : "Iniciar sesión";
 
  document.getElementById("authSwitch").textContent =
-  authMode === "login"
-  ? "¿No tienes cuenta? Regístrate"
-  : "¿Ya tienes cuenta? Inicia sesión";
+  isRegister
+  ? "¿Ya tienes cuenta? Inicia sesión"
+  : "¿No tienes cuenta? Regístrate";
 
  document.getElementById("authPassword").value = "";
  showMessage("");
@@ -316,6 +344,9 @@ async function handleAuth(){
  const password = document.getElementById("authPassword").value;
  const button = document.getElementById("authSubmit");
 
+ const nombre = document.getElementById("authName").value.trim();
+ const apodo = document.getElementById("authNickname").value.trim();
+
  if(!email || !password){
   showMessage("Escribe tu correo y tu contraseña.");
   return;
@@ -323,6 +354,11 @@ async function handleAuth(){
 
  if(password.length < 6){
   showMessage("La contraseña debe tener al menos 6 caracteres.");
+  return;
+ }
+
+ if(authMode === "register" && !nombre){
+  showMessage("Escribe tu nombre completo para continuar.");
   return;
  }
 
@@ -334,7 +370,13 @@ async function handleAuth(){
   if(authMode === "register"){
    const {data,error} = await supabaseClient.auth.signUp({
     email:email,
-    password:password
+    password:password,
+    options:{
+     data:{
+      nombre:nombre,
+      apodo:apodo
+     }
+    }
    });
 
    if(error) throw error;
@@ -378,7 +420,7 @@ function showLogin(){
  document.getElementById("authScreen").hidden = false;
 }
 
-/* CARGAR PERFIL DESDE SUPABASE */
+/* CARGAR PERFIL */
 async function loadUserProfile(){
  try{
   const {data:{user},error:userError} =
@@ -387,23 +429,103 @@ async function loadUserProfile(){
   if(userError) throw userError;
   if(!user) return;
 
+  const metadata = user.user_metadata || {};
+  const nombre = metadata.nombre || "";
+  const apodo = metadata.apodo || "";
+
   const {data:profile,error} = await supabaseClient
    .from("perfiles")
-   .select("nombre, correo, avatar_url")
+   .select("nombre, apodo, correo, avatar_url")
    .eq("id",user.id)
    .maybeSingle();
 
   if(error) throw error;
 
-  if(profile && profile.nombre){
-   document.querySelector("#home .welcome h1").textContent =
-    "Hola, " + profile.nombre + " ✨";
+  // Completar datos iniciales del perfil si todavía están vacíos.
+  if(profile && (!profile.nombre && nombre || !profile.apodo && apodo)){
+   const {error:updateError} = await supabaseClient
+    .from("perfiles")
+    .update({
+     nombre:profile.nombre || nombre,
+     apodo:profile.apodo || apodo
+    })
+    .eq("id",user.id);
+
+   if(updateError) throw updateError;
   }
 
-  console.log("MIAL: perfil cargado correctamente",profile);
+  const finalNombre = profile?.nombre || nombre;
+  const finalApodo = profile?.apodo || apodo;
+
+  document.getElementById("profileName").value = finalNombre;
+  document.getElementById("profileNickname").value = finalApodo;
+
+  updateWelcome(finalNombre,finalApodo);
+
+  console.log("MIAL: perfil cargado correctamente");
 
  }catch(error){
   console.error("Error al cargar el perfil:",error);
+ }
+}
+
+function updateWelcome(nombre,apodo){
+ const saludo = apodo || nombre || "bienvenida";
+ document.getElementById("welcomeName").textContent =
+  "Hola, " + saludo + " ✨";
+}
+
+/* EDITAR PERFIL */
+async function saveProfile(){
+ const nombre = document.getElementById("profileName").value.trim();
+ const apodo = document.getElementById("profileNickname").value.trim();
+ const button = document.getElementById("saveProfileButton");
+ const message = document.getElementById("profileMessage");
+
+ if(!nombre){
+  message.textContent = "El nombre completo es obligatorio.";
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Guardando...";
+ message.textContent = "";
+
+ try{
+  const {data:{user},error:userError} =
+   await supabaseClient.auth.getUser();
+
+  if(userError) throw userError;
+  if(!user) throw new Error("No hay una sesión activa.");
+
+  const {error} = await supabaseClient
+   .from("perfiles")
+   .update({
+    nombre:nombre,
+    apodo:apodo,
+    actualizado_en:new Date().toISOString()
+   })
+   .eq("id",user.id);
+
+  if(error) throw error;
+
+  const {error:metadataError} = await supabaseClient.auth.updateUser({
+   data:{
+    nombre:nombre,
+    apodo:apodo
+   }
+  });
+
+  if(metadataError) throw metadataError;
+
+  updateWelcome(nombre,apodo);
+  message.textContent = "¡Tu perfil se actualizó correctamente! ✨";
+
+ }catch(error){
+  message.textContent = "No se pudieron guardar los cambios: " + error.message;
+ }finally{
+  button.disabled = false;
+  button.textContent = "Guardar cambios";
  }
 }
 
