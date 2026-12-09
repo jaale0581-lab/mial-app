@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,70 +13,280 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
---bg:#100b1c;--panel:#1d152b;--panel2:#281d39;
---purple:#a78bfa;--pink:#e4a5dc;--white:#f8f4ff;
---muted:#a99bb9;--line:#382a49;
+--bg:#100b1c;
+--panel:#21172f;
+--panel2:#302044;
+--purple:#c4a7ff;
+--pink:#efb5e8;
+--white:#fbf7ff;
+--muted:#c0b0d0;
+--line:#49365e;
 }
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh;padding-bottom:90px}
-.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px}
-.auth-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px}
-.auth-logo{text-align:center;font-size:34px;font-weight:800;letter-spacing:5px;margin-bottom:8px}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding-bottom:90px
+}
+.auth-screen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px
+}
+.auth-card{
+ width:100%;
+ max-width:420px;
+ background:linear-gradient(145deg,#261a38,#1b1328);
+ border:1px solid var(--line);
+ border-radius:24px;
+ padding:27px;
+ box-shadow:0 15px 45px #0005
+}
+.auth-mascot{
+ display:block;
+ width:112px;
+ height:112px;
+ object-fit:contain;
+ margin:0 auto 12px;
+ filter:drop-shadow(0 0 15px #c4a7ff66)
+}
+.auth-logo{
+ text-align:center;
+ font-size:36px;
+ font-weight:800;
+ letter-spacing:5px;
+ margin-bottom:8px
+}
 .auth-logo span{color:var(--purple)}
-.auth-subtitle{text-align:center;color:var(--muted);font-size:12px;margin-bottom:28px}
+.auth-subtitle{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:28px;
+ letter-spacing:2px
+}
 .auth-card h2{font-size:22px;margin-bottom:8px}
 .auth-description{color:var(--muted);font-size:13px;line-height:1.5}
-.auth-card input{width:100%;background:#120d1e;border:1px solid var(--line);padding:14px;border-radius:10px;color:white;margin-top:13px;font-size:14px}
+.auth-card input{
+ width:100%;
+ background:#160f22;
+ border:1px solid var(--line);
+ padding:14px;
+ border-radius:10px;
+ color:white;
+ margin-top:13px;
+ font-size:14px
+}
 .auth-card input:focus{outline:1px solid var(--purple)}
-.auth-button{width:100%;background:var(--purple);color:#170e25;border:0;padding:14px;border-radius:10px;font-weight:bold;margin-top:17px;cursor:pointer}
+.auth-button{
+ width:100%;
+ background:linear-gradient(110deg,#c4a7ff,#e6b5ee);
+ color:#1b1029;
+ border:0;
+ padding:14px;
+ border-radius:10px;
+ font-weight:bold;
+ margin-top:17px;
+ cursor:pointer
+}
 .auth-button:disabled{opacity:.6;cursor:wait}
-.auth-switch{background:transparent;color:var(--pink);border:0;margin-top:18px;width:100%;cursor:pointer;font-size:13px}
-.auth-message{font-size:13px;line-height:1.5;margin-top:15px;color:var(--pink);overflow-wrap:anywhere}
-.auth-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px;text-align:center}
-.field-label{display:block;color:var(--muted);font-size:12px;margin-top:14px}
-header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:800;letter-spacing:4px}
+.auth-switch{
+ background:transparent;
+ color:var(--pink);
+ border:0;
+ margin-top:18px;
+ width:100%;
+ cursor:pointer;
+ font-size:13px
+}
+.auth-message{
+ font-size:13px;
+ line-height:1.5;
+ margin-top:15px;
+ color:var(--pink);
+ overflow-wrap:anywhere
+}
+.auth-note{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.5;
+ margin-top:18px;
+ text-align:center
+}
+.field-label{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ margin-top:14px
+}
+header{
+ padding:22px 20px 15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center
+}
+.logo{font-size:29px;font-weight:800;letter-spacing:4px}
 .logo span{color:var(--purple)}
 .small{font-size:11px;color:var(--muted);margin-top:5px}
-.header-actions{display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#e4a5dc);display:grid;place-items:center;color:#170e25;font-weight:bold;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.logout{background:var(--panel2);color:var(--pink);border:1px solid var(--line);padding:9px;border-radius:9px;font-size:11px;cursor:pointer}
+.header-actions{display:flex;align-items:center;gap:12px}
+.avatar{
+ width:66px;
+ height:66px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#c4a7ff,#efb5e8);
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ border:2px solid #d9c5ff;
+ box-shadow:0 0 18px #c4a7ff55
+}
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:50%
+}
+.logout{
+ background:var(--panel2);
+ color:var(--pink);
+ border:1px solid var(--line);
+ padding:9px;
+ border-radius:9px;
+ font-size:11px;
+ cursor:pointer
+}
 main{padding:10px 18px;max-width:650px;margin:auto}
 .welcome{padding:20px 0}
 h1{font-size:26px;margin:8px 0}
 .subtitle{color:var(--muted);font-size:13px}
-.hero{background:linear-gradient(130deg,#35234f,#21152f);border:1px solid #59416e;border-radius:20px;padding:22px;margin:15px 0 25px}
+.hero{
+ background:linear-gradient(130deg,#493268,#2c1d40,#24172f);
+ border:1px solid #795c99;
+ border-radius:20px;
+ padding:22px;
+ margin:15px 0 25px
+}
 .eyebrow{font-size:10px;letter-spacing:2px;color:var(--pink)}
 .hero h2{font-size:23px;margin:12px 0}
-.hero p{color:#d2c4df;font-size:13px;line-height:1.6}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}
+.hero p{color:#e0d2ee;font-size:13px;line-height:1.6}
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:24px 0 14px
+}
 .section-title h3{font-size:16px}
 .section-title span{font-size:11px;color:var(--purple)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:112px;cursor:pointer;transition:.2s}
+.card{
+ background:linear-gradient(145deg,#261b37,#1e162b);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:16px;
+ min-height:112px;
+ cursor:pointer;
+ transition:.2s
+}
 .card:active{transform:scale(.97)}
 .card .emoji{font-size:23px}
 .card h4{font-size:14px;margin:12px 0 5px}
 .card p{font-size:11px;color:var(--muted);line-height:1.4}
 .wide{grid-column:1/-1}
-.progress{height:6px;background:#392c49;border-radius:9px;margin-top:14px;overflow:hidden}
-.progress div{height:100%;width:35%;background:var(--purple)}
+.progress{
+ height:6px;
+ background:#49365e;
+ border-radius:9px;
+ margin-top:14px;
+ overflow:hidden
+}
+.progress div{
+ height:100%;
+ width:35%;
+ background:linear-gradient(90deg,#b99aff,#efb5e8)
+}
 .page{display:none}
 .page.active{display:block}
-.back{background:var(--panel2);border:0;color:white;padding:10px 15px;border-radius:10px;margin-bottom:20px}
-.module{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px;margin:12px 0}
+.back{
+ background:var(--panel2);
+ border:1px solid var(--line);
+ color:white;
+ padding:10px 15px;
+ border-radius:10px;
+ margin-bottom:20px
+}
+.module{
+ background:linear-gradient(145deg,#261b37,#1e162b);
+ border:1px solid var(--line);
+ padding:17px;
+ border-radius:15px;
+ margin:12px 0
+}
 .module p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
-.module input{width:100%;background:#120d1e;border:1px solid var(--line);padding:13px;border-radius:10px;color:white;margin-top:12px}
-.action{background:var(--purple);color:#170e25;border:0;padding:12px 17px;border-radius:10px;font-weight:bold;margin-top:12px;cursor:pointer}
+.module input{
+ width:100%;
+ background:#160f22;
+ border:1px solid var(--line);
+ padding:13px;
+ border-radius:10px;
+ color:white;
+ margin-top:12px
+}
+.module input:focus{outline:1px solid var(--purple)}
+.action{
+ background:linear-gradient(110deg,#c4a7ff,#e6b5ee);
+ color:#1b1029;
+ border:0;
+ padding:12px 17px;
+ border-radius:10px;
+ font-weight:bold;
+ margin-top:12px;
+ cursor:pointer
+}
 .action:disabled{opacity:.6;cursor:wait}
-.delete{background:transparent;color:#e4a5dc;border:1px solid var(--line);padding:7px 10px;border-radius:8px;cursor:pointer}
-.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.delete{
+ background:transparent;
+ color:#efb5e8;
+ border:1px solid var(--line);
+ padding:7px 10px;
+ border-radius:8px;
+ cursor:pointer
+}
+.entry{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:12px 0;
+ border-bottom:1px solid var(--line)
+}
 .entry:last-child{border-bottom:0}
 .entry-content{min-width:0;overflow-wrap:anywhere}
 .entry small{display:block;color:var(--muted);margin-top:4px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#1b1427;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:13px 5px;z-index:5}
-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:5px;justify-items:center}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#21172f;
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:space-around;
+ padding:13px 5px;
+ z-index:5
+}
+nav button{
+ background:none;
+ border:0;
+ color:var(--muted);
+ font-size:10px;
+ display:grid;
+ gap:5px;
+ justify-items:center
+}
 nav button b{font-size:20px}
 nav button.selected{color:var(--purple)}
 footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
@@ -87,6 +298,9 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 <!-- ACCESO Y REGISTRO -->
 <section id="authScreen" class="auth-screen">
  <div class="auth-card">
+
+  <img class="auth-mascot" src="./icon-192.png" alt="Mili, mascota de MIAL">
+
   <div class="auth-logo">MI<span>AL</span></div>
   <div class="auth-subtitle">YOUR LIFE, YOUR WAY</div>
 
@@ -195,7 +409,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
   <p>Registra tus ingresos y gastos.</p>
   <input id="concepto" placeholder="Concepto">
   <input id="cantidad" type="number" min="0.01" step="0.01" placeholder="Cantidad ($)">
-  <button class="action" onclick="addMoney()">Guardar movimiento</button>
+  <button class="action" id="saveMoneyButton" onclick="addMoney()">Guardar movimiento</button>
   <h3 style="margin-top:20px">Movimientos</h3>
   <div id="movimientos"></div>
  </div>
@@ -207,7 +421,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <div class="module">
   <p>Escribe aquello que quieres conseguir.</p>
   <input id="nuevaMeta" placeholder="Mi próxima meta...">
-  <button class="action" onclick="addGoal()">Agregar meta</button>
+  <button class="action" id="saveGoalButton" onclick="addGoal()">Agregar meta</button>
   <div id="listaMetas"></div>
  </div>
 </section>
@@ -222,7 +436,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  <div class="module">
   <h3>Mi día</h3>
   <input id="actividad" placeholder="¿Qué quiero hacer hoy?">
-  <button class="action" onclick="addActivity()">Agregar actividad</button>
+  <button class="action" id="saveActivityButton" onclick="addActivity()">Agregar actividad</button>
   <div id="listaActividades"></div>
  </div>
 </section>
@@ -301,6 +515,26 @@ const SUPABASE_KEY = "sb_publishable_L0Bx-nKZMJEC6pQnrUVM6A_Ill2yJKb";
 let supabaseClient = null;
 let authMode = "login";
 let appIsVisible = false;
+let dataReady = false;
+
+/* DATOS DE LOS MÓDULOS */
+const STORAGE = {
+ goals:"mial_goals_v1",
+ money:"mial_money_v1",
+ activities:"mial_activities_v1"
+};
+
+const cloudData = {
+ goals:[],
+ money:[],
+ activities:[]
+};
+
+const CLOUD_MODULES = {
+ goals:"metas",
+ money:"finanzas",
+ activities:"vida"
+};
 
 function showMessage(message){
  document.getElementById("authMessage").textContent = message;
@@ -415,6 +649,12 @@ function showApp(){
 
 function showLogin(){
  appIsVisible = false;
+ dataReady = false;
+
+ cloudData.goals = [];
+ cloudData.money = [];
+ cloudData.activities = [];
+
  document.getElementById("appShell").hidden = true;
  document.getElementById("authScreen").hidden = false;
 }
@@ -440,7 +680,6 @@ async function loadUserProfile(){
 
   if(error) throw error;
 
-  // Completar datos iniciales del perfil si todavía están vacíos.
   if(profile && (!profile.nombre && nombre || !profile.apodo && apodo)){
    const {error:updateError} = await supabaseClient
     .from("perfiles")
@@ -528,6 +767,7 @@ async function saveProfile(){
  }
 }
 
+/* CERRAR SESIÓN */
 async function logout(){
  if(!supabaseClient)return;
 
@@ -538,6 +778,7 @@ async function logout(){
  }
 }
 
+/* INICIAR SUPABASE */
 function initializeAuth(){
  if(!window.supabase || !window.supabase.createClient){
   showMessage("No se pudo cargar Supabase. Comprueba tu conexión a internet y recarga MIAL.");
@@ -558,32 +799,116 @@ function initializeAuth(){
  });
 }
 
-/* DATOS LOCALES */
-const STORAGE = {
- goals:"mial_goals_v1",
- money:"mial_money_v1",
- activities:"mial_activities_v1"
-};
-
-function loadData(key){
+/* RESPALDO LOCAL */
+function saveLocalBackup(key,data){
  try{
-  const data = JSON.parse(localStorage.getItem(key) || "[]");
-  return Array.isArray(data) ? data : [];
- }catch{
-  return [];
+  localStorage.setItem(key,JSON.stringify(data));
+ }catch(error){
+  console.warn("No se pudo actualizar el respaldo local:",error);
  }
 }
 
-function saveData(key,data){
+/* CARGAR DATOS DESDE SUPABASE */
+async function loadCloudData(){
+ dataReady = false;
+
  try{
-  localStorage.setItem(key,JSON.stringify(data));
-  return true;
+  const {data:{user},error:userError} =
+   await supabaseClient.auth.getUser();
+
+  if(userError) throw userError;
+  if(!user) throw new Error("No hay una sesión activa.");
+
+  const modules = Object.entries(CLOUD_MODULES);
+
+  const results = await Promise.all(
+   modules.map(async ([localName,cloudName])=>{
+    const {data,error} = await supabaseClient
+     .from("datos_usuario")
+     .select("contenido")
+     .eq("user_id",user.id)
+     .eq("modulo",cloudName)
+     .eq("clave","principal")
+     .maybeSingle();
+
+    if(error) throw error;
+
+    const content = Array.isArray(data?.contenido)
+     ? data.contenido
+     : [];
+
+    return {localName,content};
+   })
+  );
+
+  results.forEach(result=>{
+   cloudData[result.localName] = result.content;
+   saveLocalBackup(STORAGE[result.localName],result.content);
+  });
+
+  dataReady = true;
+
+  renderGoals();
+  renderMoney();
+  renderActivities();
+
+  console.log("MIAL: datos sincronizados con Supabase");
+
  }catch(error){
-  alert("No se pudieron guardar los datos en este dispositivo.");
+  dataReady = false;
+  console.error("Error al cargar datos de Supabase:",error);
+
+  alert(
+   "No se pudieron cargar tus datos desde la nube. " +
+   "Comprueba tu conexión e inténtalo recargando MIAL.\n\n" +
+   error.message
+  );
+ }
+}
+
+/* GUARDAR DATOS EN SUPABASE */
+async function saveCloudData(localName,newData){
+ if(!dataReady){
+  alert("MIAL todavía está cargando tus datos. Espera un momento e inténtalo nuevamente.");
+  return false;
+ }
+
+ try{
+  const {data:{user},error:userError} =
+   await supabaseClient.auth.getUser();
+
+  if(userError) throw userError;
+  if(!user) throw new Error("No hay una sesión activa.");
+
+  const cloudName = CLOUD_MODULES[localName];
+
+  const {error} = await supabaseClient
+   .from("datos_usuario")
+   .upsert({
+    user_id:user.id,
+    modulo:cloudName,
+    clave:"principal",
+    contenido:newData,
+    actualizado_en:new Date().toISOString()
+   },{
+    onConflict:"user_id,modulo,clave"
+   });
+
+  if(error) throw error;
+
+  cloudData[localName] = newData;
+  saveLocalBackup(STORAGE[localName],newData);
+
+  return true;
+
+ }catch(error){
+  console.error("Error al guardar en la nube:",error);
+  alert("No se pudieron guardar tus cambios en la nube:\n" + error.message);
   return false;
  }
 }
 
+/* NAVEGACIÓN */
 function openPage(id,btn){
  const page = document.getElementById(id);
  if(!page)return;
@@ -603,6 +928,7 @@ function openPage(id,btn){
  window.scrollTo(0,0);
 }
 
+/* CREAR ELEMENTOS DE LISTA */
 function createEntry(container,text,detail,onDelete){
  const item = document.createElement("div");
  item.className = "entry";
@@ -632,26 +958,39 @@ function renderGoals(){
  const container = document.getElementById("listaMetas");
  container.replaceChildren();
 
- loadData(STORAGE.goals).forEach(goal=>{
-  createEntry(container,"☆ "+goal.text,"",()=>{
-   saveData(STORAGE.goals,loadData(STORAGE.goals).filter(g=>g.id!==goal.id));
-   renderGoals();
+ cloudData.goals.forEach(goal=>{
+  createEntry(container,"☆ "+goal.text,"",async()=>{
+   const updated = cloudData.goals.filter(g=>g.id!==goal.id);
+
+   if(await saveCloudData("goals",updated)){
+    renderGoals();
+   }
   });
  });
 }
 
-function addGoal(){
+async function addGoal(){
  const input = document.getElementById("nuevaMeta");
+ const button = document.getElementById("saveGoalButton");
  const value = input.value.trim();
+
  if(!value)return;
 
- const goals = loadData(STORAGE.goals);
- goals.push({id:Date.now(),text:value});
+ const updated = [
+  ...cloudData.goals,
+  {id:Date.now(),text:value}
+ ];
 
- if(saveData(STORAGE.goals,goals)){
+ button.disabled = true;
+ button.textContent = "Guardando...";
+
+ if(await saveCloudData("goals",updated)){
   input.value = "";
   renderGoals();
  }
+
+ button.disabled = false;
+ button.textContent = "Agregar meta";
 }
 
 /* FINANZAS */
@@ -659,17 +998,21 @@ function renderMoney(){
  const container = document.getElementById("movimientos");
  container.replaceChildren();
 
- loadData(STORAGE.money).forEach(movement=>{
-  createEntry(container,movement.concept,"$"+Number(movement.amount).toFixed(2),()=>{
-   saveData(STORAGE.money,loadData(STORAGE.money).filter(m=>m.id!==movement.id));
-   renderMoney();
+ cloudData.money.forEach(movement=>{
+  createEntry(container,movement.concept,"$"+Number(movement.amount).toFixed(2),async()=>{
+   const updated = cloudData.money.filter(m=>m.id!==movement.id);
+
+   if(await saveCloudData("money",updated)){
+    renderMoney();
+   }
   });
  });
 }
 
-function addMoney(){
+async function addMoney(){
  const concept = document.getElementById("concepto");
  const amount = document.getElementById("cantidad");
+ const button = document.getElementById("saveMoneyButton");
  const value = Number(amount.value);
 
  if(!concept.value.trim() || !amount.value || !Number.isFinite(value) || value<=0){
@@ -677,18 +1020,26 @@ function addMoney(){
   return;
  }
 
- const movements = loadData(STORAGE.money);
- movements.push({
-  id:Date.now(),
-  concept:concept.value.trim(),
-  amount:value
- });
+ const updated = [
+  ...cloudData.money,
+  {
+   id:Date.now(),
+   concept:concept.value.trim(),
+   amount:value
+  }
+ ];
 
- if(saveData(STORAGE.money,movements)){
+ button.disabled = true;
+ button.textContent = "Guardando...";
+
+ if(await saveCloudData("money",updated)){
   concept.value = "";
   amount.value = "";
   renderMoney();
  }
+
+ button.disabled = false;
+ button.textContent = "Guardar movimiento";
 }
 
 /* ACTIVIDADES */
@@ -696,32 +1047,44 @@ function renderActivities(){
  const container = document.getElementById("listaActividades");
  container.replaceChildren();
 
- loadData(STORAGE.activities).forEach(activity=>{
-  createEntry(container,"✧ "+activity.text,"",()=>{
-   saveData(STORAGE.activities,loadData(STORAGE.activities).filter(a=>a.id!==activity.id));
-   renderActivities();
+ cloudData.activities.forEach(activity=>{
+  createEntry(container,"✧ "+activity.text,"",async()=>{
+   const updated = cloudData.activities.filter(a=>a.id!==activity.id);
+
+   if(await saveCloudData("activities",updated)){
+    renderActivities();
+   }
   });
  });
 }
 
-function addActivity(){
+async function addActivity(){
  const input = document.getElementById("actividad");
+ const button = document.getElementById("saveActivityButton");
  const value = input.value.trim();
+
  if(!value)return;
 
- const activities = loadData(STORAGE.activities);
- activities.push({id:Date.now(),text:value});
+ const updated = [
+  ...cloudData.activities,
+  {id:Date.now(),text:value}
+ ];
 
- if(saveData(STORAGE.activities,activities)){
+ button.disabled = true;
+ button.textContent = "Guardando...";
+
+ if(await saveCloudData("activities",updated)){
   input.value = "";
   renderActivities();
  }
+
+ button.disabled = false;
+ button.textContent = "Agregar actividad";
 }
 
-function initializeMIAL(){
- renderGoals();
- renderMoney();
- renderActivities();
+/* INICIALIZAR MIAL */
+async function initializeMIAL(){
+ await loadCloudData();
 }
 
 /* INICIO */
