@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b1c">
+<meta name="theme-color" content="#c9b5e8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
@@ -12,24 +12,28 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 :root{
---bg:#100b1c;
---panel:#21172f;
---panel2:#302044;
---purple:#c4a7ff;
---pink:#efb5e8;
---white:#fbf7ff;
---muted:#c0b0d0;
---line:#49365e;
+--bg:#d5c2ed;
+--panel:#eee5fa;
+--panel2:#d9c7f0;
+--purple:#8054b8;
+--pink:#bd79c9;
+--white:#352346;
+--muted:#705c83;
+--line:#b9a0d5;
 }
+
 [hidden]{display:none!important}
+
 body{
- background:var(--bg);
+ background:linear-gradient(135deg,#d9c9f0,#c5afe5,#e6d8f5);
  color:var(--white);
  font-family:Arial,sans-serif;
  min-height:100vh;
  padding-bottom:90px
 }
+
 .auth-screen{
  min-height:100vh;
  display:flex;
@@ -37,23 +41,26 @@ body{
  justify-content:center;
  padding:25px
 }
+
 .auth-card{
  width:100%;
  max-width:420px;
- background:linear-gradient(145deg,#261a38,#1b1328);
- border:1px solid var(--line);
+ background:linear-gradient(145deg,#f5edff,#e5d6f7);
+ border:1px solid #b9a0d5;
  border-radius:24px;
  padding:27px;
- box-shadow:0 15px 45px #0005
+ box-shadow:0 15px 45px #60447c33
 }
+
 .auth-mascot{
  display:block;
- width:112px;
- height:112px;
+ width:125px;
+ height:125px;
  object-fit:contain;
  margin:0 auto 12px;
- filter:drop-shadow(0 0 15px #c4a7ff66)
+ filter:drop-shadow(0 0 15px #a77bd866)
 }
+
 .auth-logo{
  text-align:center;
  font-size:36px;
@@ -61,7 +68,9 @@ body{
  letter-spacing:5px;
  margin-bottom:8px
 }
+
 .auth-logo span{color:var(--purple)}
+
 .auth-subtitle{
  text-align:center;
  color:var(--muted);
@@ -69,23 +78,27 @@ body{
  margin-bottom:28px;
  letter-spacing:2px
 }
+
 .auth-card h2{font-size:22px;margin-bottom:8px}
 .auth-description{color:var(--muted);font-size:13px;line-height:1.5}
+
 .auth-card input{
  width:100%;
- background:#160f22;
+ background:#fffaff;
  border:1px solid var(--line);
  padding:14px;
  border-radius:10px;
- color:white;
+ color:#352346;
  margin-top:13px;
  font-size:14px
 }
+
 .auth-card input:focus{outline:1px solid var(--purple)}
+
 .auth-button{
  width:100%;
- background:linear-gradient(110deg,#c4a7ff,#e6b5ee);
- color:#1b1029;
+ background:linear-gradient(110deg,#b99ae8,#dfa9df);
+ color:#352346;
  border:0;
  padding:14px;
  border-radius:10px;
@@ -93,23 +106,27 @@ body{
  margin-top:17px;
  cursor:pointer
 }
+
 .auth-button:disabled{opacity:.6;cursor:wait}
+
 .auth-switch{
  background:transparent;
- color:var(--pink);
+ color:#8954a6;
  border:0;
  margin-top:18px;
  width:100%;
  cursor:pointer;
  font-size:13px
 }
+
 .auth-message{
  font-size:13px;
  line-height:1.5;
  margin-top:15px;
- color:var(--pink);
+ color:#8954a6;
  overflow-wrap:anywhere
 }
+
 .auth-note{
  font-size:11px;
  color:var(--muted);
@@ -117,128 +134,155 @@ body{
  margin-top:18px;
  text-align:center
 }
+
 .field-label{
  display:block;
  color:var(--muted);
  font-size:12px;
  margin-top:14px
 }
+
 header{
  padding:22px 20px 15px;
  display:flex;
  justify-content:space-between;
  align-items:center
 }
+
 .logo{font-size:29px;font-weight:800;letter-spacing:4px}
 .logo span{color:var(--purple)}
 .small{font-size:11px;color:var(--muted);margin-top:5px}
 .header-actions{display:flex;align-items:center;gap:12px}
+
 .avatar{
- width:66px;
- height:66px;
+ width:70px;
+ height:70px;
  border-radius:50%;
  background:linear-gradient(135deg,#c4a7ff,#efb5e8);
  display:grid;
  place-items:center;
  overflow:hidden;
- border:2px solid #d9c5ff;
- box-shadow:0 0 18px #c4a7ff55
+ border:3px solid #fff;
+ box-shadow:0 0 18px #a77bd855
 }
+
 .avatar img{
  width:100%;
  height:100%;
  object-fit:cover;
  border-radius:50%
 }
+
 .logout{
- background:var(--panel2);
- color:var(--pink);
+ background:#e6d7f5;
+ color:#8054a0;
  border:1px solid var(--line);
  padding:9px;
  border-radius:9px;
  font-size:11px;
  cursor:pointer
 }
+
 main{padding:10px 18px;max-width:650px;margin:auto}
 .welcome{padding:20px 0}
 h1{font-size:26px;margin:8px 0}
 .subtitle{color:var(--muted);font-size:13px}
+
 .hero{
- background:linear-gradient(130deg,#493268,#2c1d40,#24172f);
- border:1px solid #795c99;
+ background:linear-gradient(130deg,#a98bcf,#9674bd,#c49bce);
+ border:1px solid #a486c5;
  border-radius:20px;
  padding:22px;
- margin:15px 0 25px
+ margin:15px 0 25px;
+ color:#fff
 }
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--pink)}
+
+.eyebrow{font-size:10px;letter-spacing:2px;color:#8054a6}
+.hero .eyebrow{color:#fff}
 .hero h2{font-size:23px;margin:12px 0}
-.hero p{color:#e0d2ee;font-size:13px;line-height:1.6}
+.hero p{color:#fff;font-size:13px;line-height:1.6}
+
 .section-title{
  display:flex;
  justify-content:space-between;
  align-items:center;
  margin:24px 0 14px
 }
+
 .section-title h3{font-size:16px}
 .section-title span{font-size:11px;color:var(--purple)}
+
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
 .card{
- background:linear-gradient(145deg,#261b37,#1e162b);
- border:1px solid var(--line);
+ background:linear-gradient(145deg,#f3eafa,#e9dcf7);
+ border:1px solid #c4addd;
  border-radius:16px;
  padding:16px;
  min-height:112px;
  cursor:pointer;
- transition:.2s
+ transition:.2s;
+ box-shadow:0 4px 12px #74558a12
 }
+
 .card:active{transform:scale(.97)}
 .card .emoji{font-size:23px}
 .card h4{font-size:14px;margin:12px 0 5px}
 .card p{font-size:11px;color:var(--muted);line-height:1.4}
 .wide{grid-column:1/-1}
+
 .progress{
  height:6px;
- background:#49365e;
+ background:#d8c5eb;
  border-radius:9px;
  margin-top:14px;
  overflow:hidden
 }
+
 .progress div{
  height:100%;
  width:35%;
- background:linear-gradient(90deg,#b99aff,#efb5e8)
+ background:linear-gradient(90deg,#a98bcf,#e3a9dc)
 }
+
 .page{display:none}
 .page.active{display:block}
+
 .back{
- background:var(--panel2);
+ background:#e1d2f1;
  border:1px solid var(--line);
- color:white;
+ color:#49345d;
  padding:10px 15px;
  border-radius:10px;
  margin-bottom:20px
 }
+
 .module{
- background:linear-gradient(145deg,#261b37,#1e162b);
- border:1px solid var(--line);
+ background:linear-gradient(145deg,#f3eafa,#e9dcf7);
+ border:1px solid #c4addd;
  padding:17px;
  border-radius:15px;
- margin:12px 0
+ margin:12px 0;
+ box-shadow:0 4px 12px #74558a12
 }
+
 .module p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
+
 .module input{
  width:100%;
- background:#160f22;
+ background:#fffaff;
  border:1px solid var(--line);
  padding:13px;
  border-radius:10px;
- color:white;
+ color:#352346;
  margin-top:12px
 }
+
 .module input:focus{outline:1px solid var(--purple)}
+
 .action{
- background:linear-gradient(110deg,#c4a7ff,#e6b5ee);
- color:#1b1029;
+ background:linear-gradient(110deg,#b99ae8,#dfa9df);
+ color:#352346;
  border:0;
  padding:12px 17px;
  border-radius:10px;
@@ -246,15 +290,18 @@ h1{font-size:26px;margin:8px 0}
  margin-top:12px;
  cursor:pointer
 }
+
 .action:disabled{opacity:.6;cursor:wait}
+
 .delete{
  background:transparent;
- color:#efb5e8;
+ color:#8954a6;
  border:1px solid var(--line);
  padding:7px 10px;
  border-radius:8px;
  cursor:pointer
 }
+
 .entry{
  display:flex;
  justify-content:space-between;
@@ -263,21 +310,24 @@ h1{font-size:26px;margin:8px 0}
  padding:12px 0;
  border-bottom:1px solid var(--line)
 }
+
 .entry:last-child{border-bottom:0}
 .entry-content{min-width:0;overflow-wrap:anywhere}
 .entry small{display:block;color:var(--muted);margin-top:4px}
+
 nav{
  position:fixed;
  bottom:0;
  left:0;
  right:0;
- background:#21172f;
+ background:#eee5fa;
  border-top:1px solid var(--line);
  display:flex;
  justify-content:space-around;
  padding:13px 5px;
  z-index:5
 }
+
 nav button{
  background:none;
  border:0;
@@ -287,15 +337,16 @@ nav button{
  gap:5px;
  justify-items:center
 }
+
 nav button b{font-size:20px}
 nav button.selected{color:var(--purple)}
+
 footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 </style>
 </head>
 
 <body>
 
-<!-- ACCESO Y REGISTRO -->
 <section id="authScreen" class="auth-screen">
  <div class="auth-card">
 
@@ -333,7 +384,6 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
  </div>
 </section>
 
-<!-- APLICACIÓN -->
 <div id="appShell" hidden>
 
 <header>
@@ -505,7 +555,6 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
 </nav>
 </div>
 
-<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -517,7 +566,6 @@ let authMode = "login";
 let appIsVisible = false;
 let dataReady = false;
 
-/* DATOS DE LOS MÓDULOS */
 const STORAGE = {
  goals:"mial_goals_v1",
  money:"mial_money_v1",
@@ -542,11 +590,9 @@ function showMessage(message){
 
 function toggleAuthMode(){
  authMode = authMode === "login" ? "register" : "login";
-
  const isRegister = authMode === "register";
 
  document.getElementById("registrationFields").hidden = !isRegister;
-
  document.getElementById("authTitle").textContent =
   isRegister ? "Crea tu cuenta 💜" : "Bienvenida a MIAL ✨";
 
@@ -576,7 +622,6 @@ async function handleAuth(){
  const email = document.getElementById("authEmail").value.trim();
  const password = document.getElementById("authPassword").value;
  const button = document.getElementById("authSubmit");
-
  const nombre = document.getElementById("authName").value.trim();
  const apodo = document.getElementById("authNickname").value.trim();
 
@@ -604,12 +649,7 @@ async function handleAuth(){
    const {data,error} = await supabaseClient.auth.signUp({
     email:email,
     password:password,
-    options:{
-     data:{
-      nombre:nombre,
-      apodo:apodo
-     }
-    }
+    options:{data:{nombre:nombre,apodo:apodo}}
    });
 
    if(error) throw error;
@@ -624,7 +664,6 @@ async function handleAuth(){
     email:email,
     password:password
    });
-
    if(error) throw error;
   }
  }catch(error){
@@ -635,7 +674,6 @@ async function handleAuth(){
  }
 }
 
-/* MOSTRAR LA APLICACIÓN */
 function showApp(){
  if(appIsVisible)return;
 
@@ -659,14 +697,13 @@ function showLogin(){
  document.getElementById("authScreen").hidden = false;
 }
 
-/* CARGAR PERFIL */
 async function loadUserProfile(){
  try{
   const {data:{user},error:userError} =
    await supabaseClient.auth.getUser();
 
   if(userError) throw userError;
-  if(!user) return;
+  if(!user)return;
 
   const metadata = user.user_metadata || {};
   const nombre = metadata.nombre || "";
@@ -678,7 +715,7 @@ async function loadUserProfile(){
    .eq("id",user.id)
    .maybeSingle();
 
-  if(error) throw error;
+  if(error)throw error;
 
   if(profile && (!profile.nombre && nombre || !profile.apodo && apodo)){
    const {error:updateError} = await supabaseClient
@@ -689,7 +726,7 @@ async function loadUserProfile(){
     })
     .eq("id",user.id);
 
-   if(updateError) throw updateError;
+   if(updateError)throw updateError;
   }
 
   const finalNombre = profile?.nombre || nombre;
@@ -699,7 +736,6 @@ async function loadUserProfile(){
   document.getElementById("profileNickname").value = finalApodo;
 
   updateWelcome(finalNombre,finalApodo);
-
   console.log("MIAL: perfil cargado correctamente");
 
  }catch(error){
@@ -713,7 +749,6 @@ function updateWelcome(nombre,apodo){
   "Hola, " + saludo + " ✨";
 }
 
-/* EDITAR PERFIL */
 async function saveProfile(){
  const nombre = document.getElementById("profileName").value.trim();
  const apodo = document.getElementById("profileNickname").value.trim();
@@ -733,8 +768,8 @@ async function saveProfile(){
   const {data:{user},error:userError} =
    await supabaseClient.auth.getUser();
 
-  if(userError) throw userError;
-  if(!user) throw new Error("No hay una sesión activa.");
+  if(userError)throw userError;
+  if(!user)throw new Error("No hay una sesión activa.");
 
   const {error} = await supabaseClient
    .from("perfiles")
@@ -745,16 +780,13 @@ async function saveProfile(){
    })
    .eq("id",user.id);
 
-  if(error) throw error;
+  if(error)throw error;
 
   const {error:metadataError} = await supabaseClient.auth.updateUser({
-   data:{
-    nombre:nombre,
-    apodo:apodo
-   }
+   data:{nombre:nombre,apodo:apodo}
   });
 
-  if(metadataError) throw metadataError;
+  if(metadataError)throw metadataError;
 
   updateWelcome(nombre,apodo);
   message.textContent = "¡Tu perfil se actualizó correctamente! ✨";
@@ -767,10 +799,8 @@ async function saveProfile(){
  }
 }
 
-/* CERRAR SESIÓN */
 async function logout(){
  if(!supabaseClient)return;
-
  const {error} = await supabaseClient.auth.signOut();
 
  if(error){
@@ -778,7 +808,6 @@ async function logout(){
  }
 }
 
-/* INICIAR SUPABASE */
 function initializeAuth(){
  if(!window.supabase || !window.supabase.createClient){
   showMessage("No se pudo cargar Supabase. Comprueba tu conexión a internet y recarga MIAL.");
@@ -799,7 +828,6 @@ function initializeAuth(){
  });
 }
 
-/* RESPALDO LOCAL */
 function saveLocalBackup(key,data){
  try{
   localStorage.setItem(key,JSON.stringify(data));
@@ -808,7 +836,6 @@ function saveLocalBackup(key,data){
  }
 }
 
-/* CARGAR DATOS DESDE SUPABASE */
 async function loadCloudData(){
  dataReady = false;
 
@@ -816,8 +843,8 @@ async function loadCloudData(){
   const {data:{user},error:userError} =
    await supabaseClient.auth.getUser();
 
-  if(userError) throw userError;
-  if(!user) throw new Error("No hay una sesión activa.");
+  if(userError)throw userError;
+  if(!user)throw new Error("No hay una sesión activa.");
 
   const modules = Object.entries(CLOUD_MODULES);
 
@@ -831,13 +858,12 @@ async function loadCloudData(){
      .eq("clave","principal")
      .maybeSingle();
 
-    if(error) throw error;
+    if(error)throw error;
 
-    const content = Array.isArray(data?.contenido)
-     ? data.contenido
-     : [];
-
-    return {localName,content};
+    return {
+     localName,
+     content:Array.isArray(data?.contenido) ? data.contenido : []
+    };
    })
   );
 
@@ -866,7 +892,6 @@ async function loadCloudData(){
  }
 }
 
-/* GUARDAR DATOS EN SUPABASE */
 async function saveCloudData(localName,newData){
  if(!dataReady){
   alert("MIAL todavía está cargando tus datos. Espera un momento e inténtalo nuevamente.");
@@ -877,8 +902,8 @@ async function saveCloudData(localName,newData){
   const {data:{user},error:userError} =
    await supabaseClient.auth.getUser();
 
-  if(userError) throw userError;
-  if(!user) throw new Error("No hay una sesión activa.");
+  if(userError)throw userError;
+  if(!user)throw new Error("No hay una sesión activa.");
 
   const cloudName = CLOUD_MODULES[localName];
 
@@ -894,11 +919,10 @@ async function saveCloudData(localName,newData){
     onConflict:"user_id,modulo,clave"
    });
 
-  if(error) throw error;
+  if(error)throw error;
 
   cloudData[localName] = newData;
   saveLocalBackup(STORAGE[localName],newData);
-
   return true;
 
  }catch(error){
@@ -908,7 +932,6 @@ async function saveCloudData(localName,newData){
  }
 }
 
-/* NAVEGACIÓN */
 function openPage(id,btn){
  const page = document.getElementById(id);
  if(!page)return;
@@ -928,7 +951,6 @@ function openPage(id,btn){
  window.scrollTo(0,0);
 }
 
-/* CREAR ELEMENTOS DE LISTA */
 function createEntry(container,text,detail,onDelete){
  const item = document.createElement("div");
  item.className = "entry";
@@ -961,10 +983,7 @@ function renderGoals(){
  cloudData.goals.forEach(goal=>{
   createEntry(container,"☆ "+goal.text,"",async()=>{
    const updated = cloudData.goals.filter(g=>g.id!==goal.id);
-
-   if(await saveCloudData("goals",updated)){
-    renderGoals();
-   }
+   if(await saveCloudData("goals",updated))renderGoals();
   });
  });
 }
@@ -976,10 +995,7 @@ async function addGoal(){
 
  if(!value)return;
 
- const updated = [
-  ...cloudData.goals,
-  {id:Date.now(),text:value}
- ];
+ const updated = [...cloudData.goals,{id:Date.now(),text:value}];
 
  button.disabled = true;
  button.textContent = "Guardando...";
@@ -1001,10 +1017,7 @@ function renderMoney(){
  cloudData.money.forEach(movement=>{
   createEntry(container,movement.concept,"$"+Number(movement.amount).toFixed(2),async()=>{
    const updated = cloudData.money.filter(m=>m.id!==movement.id);
-
-   if(await saveCloudData("money",updated)){
-    renderMoney();
-   }
+   if(await saveCloudData("money",updated))renderMoney();
   });
  });
 }
@@ -1022,11 +1035,7 @@ async function addMoney(){
 
  const updated = [
   ...cloudData.money,
-  {
-   id:Date.now(),
-   concept:concept.value.trim(),
-   amount:value
-  }
+  {id:Date.now(),concept:concept.value.trim(),amount:value}
  ];
 
  button.disabled = true;
@@ -1050,10 +1059,7 @@ function renderActivities(){
  cloudData.activities.forEach(activity=>{
   createEntry(container,"✧ "+activity.text,"",async()=>{
    const updated = cloudData.activities.filter(a=>a.id!==activity.id);
-
-   if(await saveCloudData("activities",updated)){
-    renderActivities();
-   }
+   if(await saveCloudData("activities",updated))renderActivities();
   });
  });
 }
@@ -1065,10 +1071,7 @@ async function addActivity(){
 
  if(!value)return;
 
- const updated = [
-  ...cloudData.activities,
-  {id:Date.now(),text:value}
- ];
+ const updated = [...cloudData.activities,{id:Date.now(),text:value}];
 
  button.disabled = true;
  button.textContent = "Guardando...";
@@ -1082,12 +1085,10 @@ async function addActivity(){
  button.textContent = "Agregar actividad";
 }
 
-/* INICIALIZAR MIAL */
 async function initializeMIAL(){
  await loadCloudData();
 }
 
-/* INICIO */
 initializeAuth();
 
 if("serviceWorker" in navigator){
